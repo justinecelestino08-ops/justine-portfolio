@@ -1,0 +1,1258 @@
+/* These are the variables for color, sizing, and theme so I can put them easily. */
+:root {
+    color-scheme: dark;
+    --background: #0b1220;
+    --background-deep: #080d17;
+    --surface: #142033;
+    --surface-light: #192940;
+    --text: #ffffff;
+    --muted: #b7c4d6;
+    --subtle: #718198;
+    --accent: #3b82f6;
+    --hero-accent: #69adf5;
+    --hero-accent-light: #c5e5ff;
+    --hero-accent-dark: #174b7f;
+    --line: rgba(183, 196, 214, 0.16);
+    --page-width: 1160px;
+}
+
+/* Ensures padding and borders are included in every element's total dimensions. */
+* {
+    box-sizing: border-box;
+}
+
+/* This gives a smooth navigation for the Web. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+}
+
+/* This is for the body's page background, text color, font, and line spacing. */
+body {
+    margin: 0;
+    background: #0b1220;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Removes default link decoration while inheriting surrounding text styles. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Provides a visible keyboard-focus indicator for interactive elements. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* This part keeps the main navigation fixed and readable above the page content. */
+.site-header {
+    align-items: center;
+    backdrop-filter: blur(14px);
+    background: rgba(8, 13, 23, 0.88);
+    border-bottom: 1px solid rgba(105, 173, 245, 0.18);
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    padding: 20px max(6.5%, calc((100% - var(--page-width)) / 2));
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10;
+}
+
+/* This gives design to the portfolio brand(Justine.) text in the header and footer. */
+.wordmark {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+}
+
+/* This highlights the accent mark in the brand name. */
+.wordmark span {
+    color: var(--accent);
+}
+
+/* This arranges the primary navigation links horizontally. */
+.main-nav {
+    align-items: center;
+    display: flex;
+    gap: clamp(17px, 2.5vw, 36px);
+}
+
+/* this applies consistent muted text and transitions to navigation links. */
+.main-nav a,
+.site-footer nav a {
+    color: var(--muted);
+    font-size: 0.78rem;
+    transition: color 160ms ease;
+}
+
+/* this changes navigation and social-link colors on hover or focus. */
+.main-nav a:hover,
+.site-footer nav a:hover,
+.social-links a:hover,
+.social-links span:hover {
+    color: var(--accent);
+}
+
+/* This creates the full-width hero area with the animated background and divider. */
+.hero {
+    background-image: url("../water.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    isolation: isolate;
+    min-height: 760px;
+    overflow: hidden;
+    padding: 132px max(6.5%, calc((100% - var(--page-width)) / 2)) 46px;
+    position: relative;
+    border-bottom: solid 2px, rgb(0, 191, 255);
+}
+
+/* This adds a subtle perspective grid behind the hero(Profile section) content. */
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(183, 196, 214, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(183, 196, 214, 0.035) 1px, transparent 1px);
+    background-size: 62px 62px;
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+    opacity: 0.45;
+    position: relative;
+    z-index: -3;
+}
+
+/* This adds a blue glow to the here(Profile section) background. */
+.hero-glow {
+    background: var(--hero-accent);
+    border-radius: 50%;
+    filter: blur(150px);
+    height: 230px;
+    opacity: 0.11;
+    position: absolute;
+    left: 45%;
+    top: 38%;
+    width: 300px;
+    z-index: -2;
+}
+
+/* This part displays the subject and course details across the top of the my profile section. */
+.hero-topline {
+    align-items: center;
+    border-bottom: 1px solid rgba(105, 173, 245, 0.3);
+    color: var(--muted);
+    display: flex;
+    font-size: 0.59rem;
+    justify-content: space-between;
+    left: max(6.5%, calc((100% - var(--page-width)) / 2));
+    letter-spacing: 0.15em;
+    padding: 0 0 11px;
+    position: absolute;
+    right: max(6.5%, calc((100% - var(--page-width)) / 2));
+    top: 94px;
+    z-index: 2;
+}
+
+/* This removes default paragraph spacing from hero topline text. */
+.hero-topline p {
+    margin: 0;
+}
+
+/* This emphasizes the first topline detail with the hero accent color. */
+.hero-topline p:first-child {
+    color: var(--hero-accent);
+}
+
+/* This gives muted styling for separators in the hero topline. */
+.hero-topline span {
+    color: var(--subtle);
+    padding: 0 5px;
+}
+
+/* This highlights the decorative dot in the hero topline. */
+.hero-topline .topline-dot {
+    color: var(--hero-accent);
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+/* This renders the large gradient "PORTFOLIO" text behind the hero content. */
+.hero-backdrop-title {
+    background: linear-gradient(180deg, var(--hero-accent-light) 0%, #78b9f4 34%, #3979b5 63%, var(--hero-accent-dark) 100%);
+    background-clip: text;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 250px;
+    font-weight: 900;
+    left: 50%;
+    letter-spacing: -16px;
+    line-height: 0.8;
+    margin: 0;
+    position: absolute;
+    top: 170px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 0 rgba(3, 10, 18, 0.72)) drop-shadow(0 0 25px rgba(67, 140, 212, 0.17));
+    z-index: -1;
+    padding: 20px;
+}
+
+/* Positions the hero greeting, name, role, and call-to-action. */
+.hero-content {
+    padding-top: 250px;
+    max-width: 460px;
+    position: relative;
+    width: 39%;
+    z-index: 2;
+}
+
+/* This styles the italic greeting above the hero name. */
+.hero-greeting {
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+    font-style: italic;
+    margin: 28px 0 3px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* This styles small uppercase section labels throughout the page. */
+.eyebrow {
+    align-items: center;
+    color: var(--accent);
+    display: flex;
+    font-size: 0.7rem;
+    font-weight: 700;
+    gap: 10px;
+    letter-spacing: 0.17em;
+    margin: 0 0 22px;
+}
+
+/* This sets the large two-line hero name typography. */
+.hero h1 {
+    font-size: 65px;
+    letter-spacing: -0.065em;
+    line-height: 0.88;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* This forces each part of the hero name onto a separate line. */
+.hero h1 span {
+    color: var(--text);
+    display: block;
+}
+
+/* This highlights the aspiring career role in the hero. */
+.hero-role {
+    color: var(--hero-accent);
+    font-size: clamp(0.9rem, 1.35vw, 1.08rem);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 18px 0 10px;
+    max-width: 280px;
+    text-transform: uppercase;
+}
+
+/* This styles the short introduction beneath the hero role. */
+.hero-intro {
+    color: var(--muted);
+    font-size: 0.79rem;
+    margin: 0;
+    max-width: 310px;
+}
+
+/* This provides the shared button layout and typography. */
+.button {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    gap: 28px;
+    justify-content: center;
+    letter-spacing: 0.04em;
+    min-height: 49px;
+    padding: 0 21px;
+}
+
+/* This styles the primary call-to-action button and its motion. */
+.button-primary {
+    background: var(--accent);
+    box-shadow: 0 10px 28px rgba(59, 130, 246, 0.18);
+    margin-top: 30px;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+/* This lifts and brightens the primary button on hover. */
+.button-primary:hover {
+    background: #5794fa;
+    transform: translateY(-2px);
+}
+
+/* This sizes the arrow icon inside the primary button. */
+.button-primary span {
+    font-size: 1rem;
+}
+
+
+/* This styles the scroll indicator arrow in the hero. */
+.hero-scroll span {
+    color: var(--hero-accent);
+    font-size: 1.05rem;
+}
+
+/* This positions the portrait layer in the center of the hero. */
+.hero-portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    width: min(54%, 650px);
+    height: min(86%, 690px);
+
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* This adds a soft circular light behind the portrait. */
+.hero-portrait::before {
+    background: radial-gradient(circle, rgba(83, 158, 232, 0.25), rgba(8, 13, 21, 0) 70%);
+    border-radius: 50%;
+    content: "";
+    height: 84%;
+    left: 8%;
+    position: absolute;
+    top: 10%;
+    width: 84%;
+    z-index: -1;
+}
+
+/* This aligns the portrait image to the bottom of its container. */
+.portrait-frame {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* This keeps the portrait proportional while filling its frame. */
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* This places the small profile facts panel on the right side of the hero. */
+.hero-side-note {
+
+    margin-top: 80px;
+    max-width: 205px;
+    position: absolute;
+    right: max(6.5%, calc((100% - var(--page-width)) / 2));
+    top: 43%;
+    width: 17%;
+    z-index: 2;
+}
+
+/* This styles the captions and labels inside the hero side panel. */
+.side-note-caption,
+.hero-facts dt {
+    color: var(--subtle);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    margin: 0;
+}
+
+/* This styles the introductory copy in the hero side panel. */
+.side-note-copy {
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.55;
+    margin: 12px 0 22px;
+}
+
+/* This creates a bordered list for the hero profile facts. */
+.hero-facts {
+    border-top: 1px solid var(--line);
+    margin: 0;
+}
+
+/* This separates and lays out each hero fact row. */
+.hero-facts div {
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    padding: 9px 0;
+}
+
+/* This styles the values displayed in the hero fact rows. */
+.hero-facts dd {
+    color: var(--hero-accent);
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* This applies the hero-specific blue treatment to the primary button. */
+.hero .button-primary {
+    background: var(--hero-accent);
+    box-shadow: 0 10px 28px rgba(75, 145, 215, 0.24);
+}
+
+/* This brightens the hero primary button on hover. */
+.hero .button-primary:hover {
+    background: #8bc6ff;
+}
+
+/* This defines the shared page-width and vertical spacing for content sections. */
+.section {
+    margin: 0 auto;
+    max-width: var(--page-width);
+    padding: 112px 34px;
+}
+
+/* This limits section-heading width for readable line lengths. */
+.section-heading {
+    max-width: 620px;
+}
+
+/* This tightens spacing between a section label and its heading. */
+.section-heading .eyebrow {
+    margin-bottom: 18px;
+}
+
+/* This defines the shared large heading typography for content sections. */
+.section h2,
+.contact-section h2 {
+    font-size: clamp(2.2rem, 4.7vw, 3.8rem);
+    letter-spacing: -0.06em;
+    line-height: 1.08;
+    margin: 0;
+}
+
+/* Muted styling for the secondary portion of section headings. */
+.section h2 span,
+.contact-section h2 span {
+    color: var(--muted);
+}
+
+/* This creates the two-column About section layout. */
+.about-section {
+    align-items: start;
+    display: grid;
+    gap: 10%;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* This styles the main About paragraph for readability. */
+.about-copy > p {
+    color: var(--muted);
+    font-size: 1.03rem;
+    margin: 7px 0 35px;
+    max-width: 610px;
+}
+
+/* Adds a top border to the About facts list. */
+.about-facts {
+    border-top: 1px solid var(--line);
+}
+
+/* This lays out each About fact label and value in a row. */
+.about-facts > div {
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 135px 1fr;
+    padding: 14px 0;
+}
+
+/* This styles the small labels in the About facts list. */
+.fact-label {
+    color: var(--subtle);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+}
+
+/* This styles the values in the About facts list. */
+.about-facts strong {
+    font-size: 0.81rem;
+    font-weight: 500;
+}
+
+/* This separates the Skills section from the preceding content. */
+.skills-section {
+    border-top: 1px solid var(--line);
+}
+
+
+
+/* This creates the bordered list that contains the skill rows. */
+.skill-list {
+    border-top: 1px solid var(--line);
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+}
+
+/* This lays out each skill number, name, and arrow in a row. */
+.skill-list li {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    font-size: 1rem;
+    grid-template-columns: 56px 1fr 30px;
+    min-height: 68px;
+    transition: padding 180ms ease, background 180ms ease;
+}
+
+/* This adds a subtle highlight and inset motion to a hovered skill row. */
+.skill-list li:hover {
+    background: rgba(20, 32, 51, 0.62);
+    padding: 0 12px;
+}
+
+/* This styles the numbered index for each skill. */
+.skill-number {
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+}
+
+/* This styles the decorative skill arrow. */
+.skill-arrow {
+    color: var(--subtle);
+}
+
+/* This separates the Projects section from the preceding content. */
+.projects-section {
+    border-top: 1px solid var(--line);
+}
+
+/* Aligns section headings and optional descriptions in one row. */
+.section-heading-row {
+    align-items: end;
+    display: flex;
+    justify-content: space-between;
+    max-width: none;
+}
+
+/* This positions the optional project-section description beside the heading. */
+.section-heading-row .section-description {
+    margin: 0 0 4px 30px;
+    max-width: 310px;
+}
+
+/* This displays project cards in a responsive two-column grid. */
+.project-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 43px;
+}
+
+/* Prevents project-card content from forcing the grid wider. */
+.project-card {
+    min-width: 0;
+}
+
+/* This creates the visual preview area for each project card. */
+.project-art {
+    align-items: flex-start;
+    background:
+        radial-gradient(ellipse at 72% 45%, rgba(59, 130, 246, 0.3), transparent 32%),
+        linear-gradient(135deg, #162a46, #0c1525 70%);
+    border: 1px solid rgba(183, 196, 214, 0.12);
+    display: flex;
+    height: 255px;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+}
+
+/* This adds the decorative circular ring over project previews. */
+.project-art::after {
+    border: 1px solid rgba(95, 155, 244, 0.2);
+    border-radius: 50%;
+    content: "";
+    height: 250px;
+    position: absolute;
+    right: -15px;
+    top: -25px;
+    width: 250px;
+}
+
+/* This applies a different gradient to the second project preview. */
+.project-art-two {
+    background:
+        radial-gradient(ellipse at 30% 65%, rgba(59, 130, 246, 0.25), transparent 32%),
+        linear-gradient(145deg, #101d31, #172c48);
+}
+
+/* This styles preview labels and project metadata consistently. */
+.art-label,
+.project-meta {
+    color: var(--subtle);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+}
+
+/* This styles the numbered symbol displayed in project previews. */
+.art-symbol {
+    color: rgba(183, 196, 214, 0.65);
+    font-size: 0.73rem;
+    letter-spacing: 0.14em;
+    position: relative;
+    z-index: 1;
+}
+
+/* This separates project category and year across the card metadata row. */
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 19px;
+}
+
+/* Styles each project title. */
+.project-card h3 {
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    margin: 11px 0 7px;
+}
+
+/* This styles project descriptions beneath their titles. */
+.project-card > p {
+    color: var(--muted);
+    font-size: 0.84rem;
+    margin: 0;
+}
+
+/* This styles the technology line on each project card. */
+.project-card .project-tech {
+    color: var(--subtle);
+    font-size: 0.72rem;
+    margin-top: 15px;
+}
+
+/* Emphasizes the "TECH" label within project technology details. */
+.project-tech strong {
+    color: var(--muted);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+}
+
+/* This styles project links with accent color and arrow spacing. */
+.text-link {
+    color: var(--accent);
+    display: inline-flex;
+    font-size: 0.75rem;
+    font-weight: 600;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Brightens project links on hover. */
+.text-link:hover {
+    color: #8db9ff;
+}
+
+/* This separates the Achievements section from the preceding content. */
+.achievements-section {
+    border-top: 1px solid var(--line);
+}
+
+/* This adds the top border and spacing for the achievement list. */
+.achievement-list {
+    border-top: 1px solid var(--line);
+    margin-top: 43px;
+}
+
+/* Lays out each achievement index, image, details, and link. */
+.achievement-item {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 22px;
+    grid-template-columns: 35px 100px minmax(0, 1fr) 30px;
+    min-width: 0;
+    padding: 22px 0;
+}
+
+/* This styles the numbered index for each achievement. */
+.achievement-index {
+    color: var(--accent);
+    font-size: 0.68rem;
+}
+
+/* This keeps achievement images consistently sized and cropped. */
+.achievement-image {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    min-width: 0;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* This prevents achievement text from overflowing its grid column. */
+.achievement-copy {
+    min-width: 0;
+}
+
+/* This styles fallback PDF placeholders for certificate files. */
+.achievement-file {
+    align-items: center;
+    background: var(--surface);
+    display: flex;
+    font-size: 0.65rem;
+    justify-content: center;
+    letter-spacing: 0.1em;
+}
+
+/* This styles achievement titles. */
+.achievement-item h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* This styles achievement issuer and date details. */
+.achievement-item p {
+    color: var(--subtle);
+    font-size: 0.75rem;
+    margin: 5px 0 0;
+}
+
+/* This styles separators within achievement detail text. */
+.achievement-item p span {
+    color: var(--accent);
+    padding: 0 5px;
+}
+
+/* This styles the descriptive text for each achievement. */
+.achievement-item .achievement-description {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* This positions and colors each achievement's external-link arrow. */
+.achievement-item > a {
+    color: var(--accent);
+    font-size: 1.15rem;
+    text-align: right;
+}
+
+/* This gives the Journey section a slightly darker background. */
+.journey-section {
+    background: var(--background-deep);
+}
+
+/* This creates the two-column Journey section layout. */
+.journey-inner {
+    display: grid;
+    gap: 10%;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* Removes default list styling from the Journey timeline. */
+.journey-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* This lays out each Journey marker, title, description, and status. */
+.journey-list li {
+    align-items: start;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 31px 1fr auto;
+    padding: 18px 0;
+}
+
+/* This adds a top border to the first Journey timeline item. */
+.journey-list li:first-child {
+    border-top: 1px solid var(--line);
+}
+
+/* This styles the numbered marker for each Journey item. */
+.journey-marker {
+    color: var(--accent);
+    font-size: 0.67rem;
+    padding-top: 3px;
+}
+
+/* This styles each Journey item title. */
+.journey-list h3 {
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* This styles each Journey item description. */
+.journey-list p {
+    color: var(--muted);
+    font-size: 0.76rem;
+    margin: 5px 0 0;
+}
+
+/* This styles the NOW, NEXT, or GOAL status labels. */
+.journey-status {
+    color: var(--subtle);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    padding-top: 4px;
+}
+
+/* This centers the contact content as a single focused column. */
+.contact-section {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Centers and constrains all contact copy and links. */
+.contact-copy {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+    width: 100%;
+}
+
+/* This styles the contact description while preserving the section label. */
+.contact-copy > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin: 21px 0;
+    max-width: 480px;
+}
+
+/* Styles the centered email link and its underline. */
+.contact-email {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    display: flex;
+    font-size: 0.85rem;
+    gap: 14px;
+    justify-content: center;
+    max-width: 440px;
+    padding: 9px 0 13px;
+    width: 100%;
+}
+
+/* This centers and wraps the social-link buttons. */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 19px;
+}
+
+/* This gives each social platform a pill-shaped button appearance. */
+.social-links span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    padding: 8px 15px;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+/* This adds a blue tint and border highlight to hovered social buttons. */
+.social-links span:hover {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.55);
+}
+
+/* This styles the legacy contact form container if it is used again. */
+.contact-form {
+    align-self: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+}
+
+/* This styles the informational note inside the contact form. */
+.form-note {
+    color: var(--accent);
+    font-size: 0.59rem;
+    letter-spacing: 0.1em;
+    margin: 0 0 20px;
+}
+
+/* This styles contact-form labels. */
+.contact-form label {
+    color: var(--muted);
+    font-size: 0.69rem;
+    margin: 11px 0 6px;
+}
+
+/* This styles contact-form text fields and textarea. */
+.contact-form input,
+.contact-form textarea {
+    background: #0e1929;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.78rem;
+    padding: 11px;
+    resize: vertical;
+}
+
+/* Muted styling for contact-form placeholder text. */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--subtle);
+}
+
+/* This styles the disabled contact-form submit button. */
+.button-muted {
+    background: #25364e;
+    color: var(--muted);
+    cursor: not-allowed;
+    margin-top: 18px;
+}
+
+/* This creates the flexible footer layout and spacing. */
+.site-footer {
+    align-items: center;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 34px;
+    justify-content: space-between;
+    padding: 27px max(6.5%, calc((100% - var(--page-width)) / 2));
+}
+
+/* This styles the footer tagline and pushes it toward the navigation. */
+.site-footer > p {
+    color: var(--subtle);
+    font-size: 0.7rem;
+    margin: 0 auto 0 0;
+}
+
+/* This arranges footer navigation links horizontally. */
+.site-footer nav {
+    display: flex;
+    gap: 20px;
+}
+
+/* Sizes footer navigation links consistently. */
+.site-footer nav a {
+    font-size: 0.69rem;
+}
+
+/* This styles the footer copyright text. */
+.site-footer small {
+    color: var(--subtle);
+    font-size: 0.63rem;
+}
+
+/* Tablet adjustments for spacing, navigation, hero, and content columns. */
+@media (max-width: 850px) {
+    /* Tightens header padding for tablet-width screens. */
+    .site-header {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    /* Reduces navigation spacing on tablet-width screens. */
+    .main-nav {
+        gap: 17px;
+    }
+
+    /* Slightly reduces navigation link size on tablets. */
+    .main-nav a {
+        font-size: 0.71rem;
+    }
+
+    /* Shortens the hero and adjusts its horizontal padding on tablets. */
+    .hero {
+        min-height: 700px;
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    /* Gives the hero text more horizontal room on tablets. */
+    .hero-content {
+        width: 43%;
+    }
+
+    /* Adjusts the hero title scale for tablet-width screens. */
+    .hero h1 {
+        font-size: clamp(3rem, 7vw, 5rem);
+    }
+
+    /* Repositions and resizes the portrait on tablets. */
+    .hero-portrait {
+        height: 82%;
+        left: 24%;
+        width: 58%;
+    }
+
+    /* Moves the hero side panel closer to the viewport edge on tablets. */
+    .hero-side-note {
+        right: 5%;
+        width: 17%;
+    }
+
+    /* Reduces standard section spacing on tablets. */
+    .section {
+        padding: 88px 7%;
+    }
+
+    /* Stacks About and Journey columns on tablet-width screens. */
+    .about-section,
+    .journey-inner {
+        gap: 38px;
+        grid-template-columns: 1fr;
+    }
+
+    /* Retains the contact section's centered spacing on tablets. */
+    .contact-section {
+        gap: 45px;
+    }
+
+    /* Adjusts footer horizontal padding on tablets. */
+    .site-footer {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+/* Mobile adjustments for navigation, hero, content, and footer layout. */
+@media (max-width: 600px) {
+    /* Adds extra scroll offset for the taller mobile header. */
+    html {
+        scroll-padding-top: 105px;
+    }
+
+    /* Stacks the mobile header brand and navigation vertically. */
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 19px 6%;
+    }
+
+    /* Allows mobile navigation links to wrap. */
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 7px 17px;
+    }
+
+    /* Reduces mobile navigation link size. */
+    .main-nav a {
+        font-size: 0.67rem;
+    }
+
+    /* Converts the mobile hero to a vertical layout without a fixed minimum height. */
+    .hero {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: 0;
+        padding: 151px 7% 0;
+    }
+
+    /* Repositions the subject/course topline for the mobile header. */
+    .hero-topline {
+        font-size: 0.47rem;
+        left: 7%;
+        right: 7%;
+        top: 105px;
+    }
+
+    /* Uses the full mobile width for hero text. */
+    .hero-content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    /* Adjusts the greeting size and spacing on mobile. */
+    .hero-greeting {
+        font-size: 1.45rem;
+        margin-top: 17px;
+    }
+
+    /* Scales the hero name for narrow mobile screens. */
+    .hero h1 {
+        font-size: clamp(3.2rem, 15vw, 4.7rem);
+    }
+
+    /* Limits the mobile hero introduction width. */
+    .hero-intro {
+        max-width: 330px;
+    }
+
+    /* Resizes and repositions the decorative portfolio title on mobile. */
+    .hero-backdrop-title {
+        font-size: clamp(5.5rem, 24vw, 8rem);
+        top: 218px;
+    }
+
+    /* Converts the portrait to a normal-flow mobile element. */
+    .hero-portrait {
+        align-self: center;
+        bottom: auto;
+        height: clamp(340px, 100vw, 440px);
+        left: auto;
+        margin-top: -18px;
+        position: relative;
+        right: auto;
+        width: min(100%, 400px);
+    }
+
+    /* Turns the hero side panel into a two-column mobile information block. */
+    .hero-side-note {
+        display: grid;
+        gap: 0 18px;
+        grid-template-columns: 0.9fr 1.1fr;
+        margin: -22px 0 34px;
+        max-width: none;
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+    }
+
+    /* Makes the side-panel caption span both mobile columns. */
+    .side-note-caption {
+        grid-column: 1 / -1;
+    }
+
+    /* Removes extra top spacing from the mobile side-panel copy. */
+    .side-note-copy {
+        margin: 8px 0 0;
+    }
+
+    /* Compacts hero fact rows on mobile. */
+    .hero-facts div {
+        padding: 5px 0;
+    }
+
+    /* Adds spacing above the mobile scroll indicator. */
+    .hero-scroll {
+        margin-top: 30px;
+    }
+
+    /* Tightens standard section spacing on mobile. */
+    .section {
+        padding: 75px 7%;
+    }
+
+    /* Reduces the gap between About section columns on mobile. */
+    .about-section {
+        gap: 27px;
+    }
+
+    /* Stacks About fact labels and values on mobile. */
+    .about-facts > div {
+        gap: 7px;
+        grid-template-columns: 1fr;
+    }
+
+    /* Stacks the section heading and description on mobile. */
+    .section-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* Removes the desktop offset from the mobile section description. */
+    .section-heading-row .section-description {
+        margin: 0;
+    }
+
+    /* Stacks project cards into one mobile column. */
+    .project-grid {
+        gap: 38px;
+        grid-template-columns: 1fr;
+    }
+
+    /* Shortens project preview height for mobile cards. */
+    .project-art {
+        height: 220px;
+    }
+
+    /* Compacts achievement rows for narrow screens. */
+    .achievement-item {
+        gap: 12px;
+        grid-template-columns: 24px 64px minmax(0, 1fr) 20px;
+    }
+
+    /* Reduces achievement title size on mobile. */
+    .achievement-item h3 {
+        font-size: 0.83rem;
+    }
+
+    /* Compacts Journey timeline spacing on mobile. */
+    .journey-list li {
+        gap: 8px;
+        grid-template-columns: 25px 1fr auto;
+    }
+
+    /* Keeps contact content in a single mobile column. */
+    .contact-section {
+        gap: 35px;
+        grid-template-columns: 1fr;
+    }
+
+    /* Tightens legacy contact-form padding on mobile. */
+    .contact-form {
+        padding: 20px;
+    }
+
+    /* Stacks footer content and reduces spacing on mobile. */
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 26px 7%;
+    }
+
+    /* Removes footer tagline margins on mobile. */
+    .site-footer > p {
+        margin: 0;
+    }
+
+    /* Allows footer navigation links to wrap on mobile. */
+    .site-footer nav {
+        flex-wrap: wrap;
+    }
+}
+
+/* Respects user motion preferences by minimizing animation and scrolling effects. */
+@media (prefers-reduced-motion: reduce) {
+    /* Disables smooth scrolling and almost all transitions for reduced-motion users. */
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
